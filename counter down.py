@@ -10,16 +10,15 @@ class CountdownTimer:
         self.root.title("Countdown Timer")
         self.root.configure(bg="black")
 
-        # Timer variables
         self.running = False
         self.paused = False
         self.time_left = 0
 
-        # Display
+        
         self.label = tk.Label(root, text="00:00:00", font=("Arial", 40), fg="red", bg="black")
         self.label.pack(pady=20)
 
-        # Buttons in one row
+        
         btn_frame = tk.Frame(root, bg="black")
         btn_frame.pack(pady=10)
 
@@ -60,7 +59,7 @@ class CountdownTimer:
                 mins = int(mins_entry.get() or 0)
                 secs = int(secs_entry.get() or 0)
 
-                # Validation
+                
                 if hrs > 24 or mins > 59 or secs > 59:
                     messagebox.showerror("Invalid", "Please enter valid time! (Max 24 hrs, 59 mins, 59 secs)")
                     return
@@ -77,7 +76,7 @@ class CountdownTimer:
 
         tk.Button(input_win, text="OK", font=("Arial", 14), bg="green", fg="white", command=submit).pack(pady=15)
 
-    # --- Timer Logic ---
+    
     def start_timer(self):
         if not self.running:
             self.running = True
@@ -116,9 +115,7 @@ class CountdownTimer:
         self.time_left = 0
         self.label.config(text="00:00:00")
         self.stop_alarm()
-
-
-# Run App
 root = tk.Tk()
 app = CountdownTimer(root)
+print("Time Ups!")
 root.mainloop()
